@@ -19,6 +19,8 @@ export async function POST(req: NextRequest) {
       { status: 201, statusText: "CREATED" }
     );
   } catch (error) {
+    console.error(error, "ADD JOB API ERROR");
+
     return NextResponse.json({
       message: "Internal Server Error",
       error: error,
