@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
         message: "All Jobs fetched Successfully.",
         data: jobs,
       },
-      { status: 201, statusText: "CREATED" }
+      { status: 200, statusText: "OK" }
     );
   } catch (error) {
     return NextResponse.json({
