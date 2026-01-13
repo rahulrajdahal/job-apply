@@ -5,7 +5,7 @@ import { CRUD } from "../common/crud";
 export type CreateJobDTO = Omit<Job, "createdAt" | "updatedAt">;
 export type PatchJobDTO = Partial<CreateJobDTO>;
 
-export class JobsDto implements CRUD {
+class JobsDto implements CRUD {
   create = async (data: CreateJobDTO) => {
     const job = await prisma.job.create({ data });
     return job.id;
@@ -37,3 +37,5 @@ export class JobsDto implements CRUD {
     return await prisma.job.delete({ where: { id } });
   };
 }
+
+export default new JobsDto();
