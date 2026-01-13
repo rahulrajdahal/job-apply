@@ -6,5 +6,9 @@ type TableProps = DetailedHTMLProps<
 >;
 
 export default function Table({ ...props }: TableProps) {
-  return <table>{props?.children}</table>;
+  return (
+    <table {...props} className={`${props?.className ?? ""} w-full text-left`}>
+      {props?.children}
+    </table>
+  );
 }

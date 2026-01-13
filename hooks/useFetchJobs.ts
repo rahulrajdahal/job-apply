@@ -9,7 +9,7 @@ export default function useFetchJobs() {
 
   const fetchJobs = useCallback(async () => {
     setLoading(true);
-    const response = await fetch(`${process.env.BASE_URL}/jobs`);
+    const response = await fetch(`/api/jobs`);
 
     if (!response.ok) {
       setError("Could not fetch jobs");
