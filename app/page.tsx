@@ -1,22 +1,17 @@
-import { Table, TableHeader, TableRow } from "@/components/Table";
+"use client";
 
-const tableColumns = [
-  { title: "Title" },
-  { title: "Status" },
-  { title: "Link" },
-  { title: "Actions" },
-];
+import useFetchJobs from "@/hooks/useFetchJobs";
 
-export default function page() {
+export default function Page() {
+  const jobs = useFetchJobs();
+
+  console.log(jobs, "jobs");
+
   return (
     <div>
       <h1>All Jobs</h1>
-
-      <Table>
-        <TableHeader>
-          <TableRow></TableRow>
-        </TableHeader>
-      </Table>
+      <button>Add Job</button>
+      {/* <HomePage /> */}
     </div>
   );
 }
