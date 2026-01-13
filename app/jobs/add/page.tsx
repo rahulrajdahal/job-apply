@@ -1,11 +1,31 @@
 import { JobStatus } from "@/generated/prisma/enums";
+import { redirect } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 export default function AddJobPage() {
-  const { register } = useForm();
+  const { register, handleSubmit } = useForm();
+
+  const handleOnSubmit = handleSubmit(async (data) => {
+    const response = await fetch("/api/jobs", {
+      method: "POST",
+      body: JSON.stringify(data),
+    });
+
+    if (response.ok) {
+      return alert("Error adding job");
+    }
+
+    const responseJson = await response.json();
+    if (responseJson.error) {
+      return alert(responseJson.error);
+    }
+
+    alert(responseJson.message);
+    return redirect("/");
+  });
 
   return (
-    <form>
+    <form onSubmit={handleOnSubmit}>
       <input type="text" placeholder="Job Title" {...register("title")} />
       <input
         type="text"
@@ -21,6 +41,8 @@ export default function AddJobPage() {
           {jobStatus}
         </option>
       ))}
+
+      <button type="submit">Submit</button>
     </form>
   );
 }
