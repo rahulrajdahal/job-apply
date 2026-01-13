@@ -6,6 +6,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    console.log(params, "params sadfjsdlka jdksl");
     const { id } = await params;
 
     if (!id) {
@@ -26,6 +27,7 @@ export async function GET(
       { status: 200, statusText: "OK" }
     );
   } catch (error) {
+    console.error("GET JOB BY ID ERROR", error);
     return NextResponse.json({
       message: "Internal Server Error",
       error: error,
