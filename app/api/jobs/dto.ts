@@ -2,7 +2,7 @@ import { Job } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { CRUD } from "../common/crud";
 
-export type CreateJobDTO = Omit<Job, "createdAt" | "updatedAt">;
+export type CreateJobDTO = Omit<Job, "createdAt" | "updatedAt" | "id">;
 export type PatchJobDTO = Partial<CreateJobDTO>;
 
 class JobsDto implements CRUD {

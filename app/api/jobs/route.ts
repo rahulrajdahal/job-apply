@@ -1,11 +1,29 @@
+import { JobStatus } from "@/generated/prisma/enums";
+import fileUpload from "@/lib/fileUpload";
 import { NextRequest, NextResponse } from "next/server";
 import jobsDto from "./dto";
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const formData = await req.formData();
 
-    const jobId = await jobsDto.create(body);
+    const body = {
+      title: formData.get("title") as string,
+      companyName: formData.get("companyName") as string,
+      jobLink: formData.get("jobLink") as string,
+      status: formData.get("status") as JobStatus,
+    };
+
+    const jobDescription = formData.get("jobDescription") as File;
+    const coverLetter = formData.get("coverLetter") as File;
+    const resume = formData.get("resume") as File;
+
+    const jobId = await jobsDto.create({
+      ...body,
+      jobDescription: await fileUpload("jobs", jobDescription),
+      coverLetter: await fileUpload("jobs", coverLetter),
+      resume: await fileUpload("jobs", resume),
+    });
 
     if (!jobId) {
       throw new Error("Job could not be created!");
