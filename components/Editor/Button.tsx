@@ -6,7 +6,7 @@ type ButtonProps = React.DetailedHTMLProps<
 export default function Button({ ...props }: ButtonProps) {
   return (
     <button {...props} type="button">
-      Button
+      {props?.children}
     </button>
   );
 }
