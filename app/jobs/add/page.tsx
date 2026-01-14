@@ -1,5 +1,6 @@
 "use client";
 
+import { Editor } from "@/components";
 import { JobStatus } from "@/generated/prisma/enums";
 import { redirect } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -30,7 +31,11 @@ export default function AddJobPage() {
   });
 
   return (
-    <form onSubmit={handleOnSubmit} className="flex flex-col gap-4">
+    <form
+      onSubmit={handleOnSubmit}
+      encType="multipart/form-data"
+      className="flex flex-col gap-4"
+    >
       <input type="text" placeholder="Job Title" {...register("title")} />
       <input
         type="text"
@@ -41,7 +46,7 @@ export default function AddJobPage() {
       <textarea placeholder="Cover Letter" {...register("coverLetter")} />
       <textarea placeholder="Resume" {...register("resume")} />
       <input type="url" placeholder="Job Link" {...register("jobLink")} />
-
+      <Editor />
       <select {...register("status")}>
         {Object.values(JobStatus).map((jobStatus) => (
           <option key={jobStatus} value={jobStatus}>

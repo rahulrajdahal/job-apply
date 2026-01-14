@@ -13,5 +13,7 @@ export default async function page({
     return "No Job by Id";
   }
 
-  return <div>page {job?.data.title}</div>;
+  const jobData = job.data
+
+  return <div>page {jobData.title}</div>;
 }
