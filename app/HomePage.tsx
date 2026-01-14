@@ -1,13 +1,13 @@
 import {
-    Table,
-    TableBody,
-    TableHead,
-    TableHeader,
-    TableRow,
+  Table,
+  TableBody,
+  TableData,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/Table";
 import { Job } from "@/generated/prisma/client";
 import Link from "next/link";
-import React from "react";
 
 type HomePageProps = { jobs: Job[] };
 const tableColumns = [
@@ -34,20 +34,20 @@ export default function HomePage({ jobs }: HomePageProps) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow>
-          {tableRows.map((tableRow) => (
-            <React.Fragment key={tableRow.title}>
-              <TableHead>{tableRow.title}</TableHead>
-              <TableHead>{tableRow.status}</TableHead>
-              <TableHead>
-                <Link
-                  href={tableRow.link}
-                  target="_blank"
-                  className="text-blue-600 underline"
-                >
-                  {tableRow.link}
-                </Link>
-              </TableHead>
+        {tableRows.map((tableRow) => (
+          <TableRow key={tableRow.title}>
+            <TableData>{tableRow.title}</TableData>
+            <TableData>{tableRow.status}</TableData>
+            <TableData>
+              <Link
+                href={tableRow.link}
+                target="_blank"
+                className="text-blue-600 underline"
+              >
+                {tableRow.link}
+              </Link>
+            </TableData>
+            <TableData>
               <strong>
                 <Link href={`/jobs/${tableRow.actions}`}>Edit</Link>
                 <button
@@ -58,9 +58,9 @@ export default function HomePage({ jobs }: HomePageProps) {
                   Delete
                 </button>
               </strong>
-            </React.Fragment>
-          ))}
-        </TableRow>
+            </TableData>
+          </TableRow>
+        ))}
       </TableBody>
     </Table>
   );

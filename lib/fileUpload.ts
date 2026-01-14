@@ -18,7 +18,7 @@ const devUpload = async (
 ) => {
   try {
     await writeFile(
-      `${process.cwd()}/public/uploads${uploadDIR}/${fileName}`,
+      `${process.cwd()}/public/uploads/${uploadDIR}/${fileName}`,
       buffer
     );
     return fileName;
