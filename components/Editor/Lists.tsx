@@ -1,8 +1,10 @@
+import Button from "./Button";
+
 export default function Lists() {
   return (
     <div className="flex items-center gap-4">
-      <button>Bullet List</button>
-      <button>Number List</button>
+      <Button>Bullet List</Button>
+      <Button>Number List</Button>
     </div>
   );
 }

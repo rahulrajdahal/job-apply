@@ -1,10 +1,11 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import Button from "./Button";
 
 export default function Headings() {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <button>H</button>
+        <Button>H</Button>
       </DropdownMenu.Trigger>
 
       <DropdownMenu.Portal>
