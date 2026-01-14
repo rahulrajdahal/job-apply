@@ -1,7 +1,7 @@
 "use client";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { StarterKit } from "@tiptap/starter-kit";
-import Headings from "./Headings";
+import Toolbar from "./Toolbar";
 export default function Editor() {
   const editor = useEditor({
     immediatelyRender: false,
@@ -13,7 +13,7 @@ export default function Editor() {
 
   return (
     <div>
-      <Headings />
+      <Toolbar />
       <EditorContent editor={editor} />
     </div>
   );
