@@ -1,6 +1,5 @@
 "use client";
 
-import { Editor } from "@/components";
 import { JobStatus } from "@/generated/prisma/enums";
 import { redirect } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -9,12 +8,26 @@ export default function AddJobPage() {
   const { register, handleSubmit } = useForm();
 
   const handleOnSubmit = handleSubmit(async (data) => {
+    const formData = new FormData();
+
+    for (const key in data) {
+      if (
+        key === "jobDescription" ||
+        key === "resume" ||
+        key === "coverLetter"
+      ) {
+        const file = data[key][0];
+        if (file) {
+          formData.append(key, file);
+        }
+      }
+
+      formData.append(key, data[key]);
+    }
+
     const response = await fetch("/api/jobs", {
       method: "POST",
-      body: JSON.stringify(data),
-      headers: {
-        "Content-Type": "application/json",
-      },
+      body: formData,
     });
 
     if (!response.ok) {
@@ -42,11 +55,19 @@ export default function AddJobPage() {
         placeholder="Company Name"
         {...register("companyName")}
       />
-      <textarea placeholder="Job Description" {...register("jobDescription")} />
-      <textarea placeholder="Cover Letter" {...register("coverLetter")} />
-      <textarea placeholder="Resume" {...register("resume")} />
+      <input
+        type="file"
+        placeholder="Job Description"
+        {...register("jobDescription")}
+      />
+      <input
+        type="file"
+        placeholder="Cover Letter"
+        {...register("coverLetter")}
+      />
+      <input type="file" placeholder="Resume" {...register("resume")} />
       <input type="url" placeholder="Job Link" {...register("jobLink")} />
-      <Editor />
+
       <select {...register("status")}>
         {Object.values(JobStatus).map((jobStatus) => (
           <option key={jobStatus} value={jobStatus}>
